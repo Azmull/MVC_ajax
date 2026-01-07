@@ -1,0 +1,19 @@
+﻿<button id="getRates" class="btn btn-warning">匯率查詢</button>
+
+@section Scripts
+{
+  <script>
+    var baseAddress="https://localhost:7298";
+    $("#getRates").on("click",()=>{
+      // alert("getRates234234");
+      $.ajax({
+        type:"POST",
+        url:`${baseAddress}/Home/GetRates`
+      }).done(data=>{
+        alert(data);
+      }).fail(err=>{
+        alert(err.statusText);
+      })
+    })
+  </script>
+}

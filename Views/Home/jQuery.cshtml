@@ -1,0 +1,53 @@
+﻿<button id="getGreetAsync" class="btn btn-primary">Greet(非同步)</button>
+<button id="postGreetAsync" class="btn btn-primary">PostGreet(非同步)</button>
+<img id="process" src="~/images/hourglass.gif" title="請稍後..." style="display:none" />
+<div id="result"></div>
+
+@* MVC 寫section *@
+
+@section Scripts
+{
+  <script>
+    //var baseAddress="https://localhost:7298"; //Developing
+    //var baseAddress="https://localhost:7453"; //Staging
+    var baseAddress="https://localhost:7298"; //Production
+    //var baseAddress="https://localhost:7543"; //Cloud
+
+    $("#getGreetAsync").on("click",function(){
+      // alert("getgreetAsync");
+      var p = encodeURI("Name=小明");
+      $("#process").show();
+      $.ajax({
+        type:"GET",
+        url:`${baseAddress}/Ajax/Greet?${p}`,
+        async:false,
+        timeout:5000
+      }).done(function(data){
+        alert(data);
+        $("#process").hide();
+      }).fail(function(err){
+        alert(err.statusText);
+        $("#process").hide();
+      });
+    });
+
+    $("#postGreetAsync").on("click",()=>{
+    // alert("postGreetAsync");
+      var p = "Name=小強";
+      $("#process").show();
+
+      $.ajax({
+        type:"POST",
+        url:`${baseAddress}/Ajax/PostGreet`,
+        data: p,
+        // contentType:"資料格式" 因為是預設，可以不寫
+      }).done(data=>{
+        $("#process").hide();
+        $("#result").text(data);
+      }).fail(err=>{
+        $("#process").hide();
+        alert(err.statusText);
+      });
+    });
+  </script>
+}
